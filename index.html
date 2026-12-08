@@ -1594,6 +1594,22 @@
     .form-check a { color: var(--text-soft); text-decoration: underline; text-underline-offset: 2px; }
     .form-submit { position: relative; }
     .form-submit[disabled] { opacity: .72; cursor: wait; transform: none; }
+    .form-error {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border: 1px solid rgba(255, 106, 92, .38);
+      border-radius: 11px;
+      background: rgba(255, 106, 92, .08);
+      color: var(--text);
+      font-size: .7rem;
+      line-height: 1.55;
+    }
+    .form-error[hidden] { display: none; }
+    .form-error i { margin-top: 2px; color: #ff8a7a; }
+    .form-error a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
     .form-submit .spinner {
       width: 14px;
       height: 14px;
@@ -2473,7 +2489,11 @@
           </div>
 
           <div class="contact-form-card">
-            <form class="contact-form" id="contact-form">
+            <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="ad6c8a2f-68bd-4854-82fd-2e585999431e">
+              <input type="hidden" name="subject" value="New project inquiry — KashMakers Studio">
+              <input type="hidden" name="from_name" value="KashMakers Studio Website">
+              <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
               <div class="form-head"><strong>Tell us about the project</strong><span>≈ 2 minutes</span></div>
               <div class="form-grid">
                 <div class="field">
@@ -2519,6 +2539,10 @@
                 <span>I agree to be contacted about this inquiry. No newsletters, no spam.</span>
               </label>
               <button class="btn btn-primary btn-block form-submit" type="submit" id="form-submit">Send inquiry <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+              <p class="form-error" id="form-error" role="alert" hidden>
+                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                <span>We couldn’t send your inquiry just now. Please try again, or email <a href="mailto:hello@kashmakers.studio">hello@kashmakers.studio</a>.</span>
+              </p>
               <p class="form-note"><i class="bi bi-lock-fill" aria-hidden="true"></i> Your details stay private. Friendly reply guaranteed.</p>
             </form>
 
@@ -2815,41 +2839,72 @@
         });
       }
 
-      /* Contact form demo */
+      /* Contact form — Web3Forms */
       var form = document.getElementById('contact-form');
       var success = document.getElementById('form-success');
       var submitButton = document.getElementById('form-submit');
       var resetButton = document.getElementById('reset-form');
       var successName = document.getElementById('success-name');
       var successEmail = document.getElementById('success-email');
+      var errorBox = document.getElementById('form-error');
       var submitMarkup = submitButton ? submitButton.innerHTML : '';
 
       if (form && submitButton && success) {
-        form.addEventListener('submit', function (event) {
+        form.addEventListener('submit', async function (event) {
           event.preventDefault();
           if (!form.checkValidity()) {
             form.reportValidity();
             return;
           }
+
           var nameValue = (document.getElementById('name').value || '').trim();
           var emailValue = (document.getElementById('email').value || '').trim();
           var firstName = nameValue.split(/\s+/)[0] || 'there';
+
+          if (errorBox) errorBox.hidden = true;
           submitButton.disabled = true;
           submitButton.setAttribute('aria-busy', 'true');
           submitButton.innerHTML = 'Sending <span class="spinner" aria-hidden="true"></span>';
 
-          window.setTimeout(function () {
+          var controller = new AbortController();
+          var timer = window.setTimeout(function () { controller.abort(); }, 20000);
+
+          try {
+            var response = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { Accept: 'application/json' },
+              body: new FormData(form),
+              signal: controller.signal
+            });
+            var result = await response.json().catch(function () { return null; });
+
+            if (!response.ok || !result || result.success !== true) {
+              throw new Error(result && result.message ? result.message : 'Submission failed');
+            }
+
             successName.textContent = firstName;
             successEmail.textContent = emailValue;
             form.hidden = true;
             success.hidden = false;
             form.reset();
+            success.focus({ preventScroll: true });
+            success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+          } catch (error) {
+            if (window.console && console.error) console.error('Contact form error:', error);
+            if (errorBox) {
+              errorBox.hidden = false;
+              errorBox.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+            }
+          } finally {
+            window.clearTimeout(timer);
             submitButton.disabled = false;
             submitButton.removeAttribute('aria-busy');
             submitButton.innerHTML = submitMarkup;
-            success.focus({ preventScroll: true });
-            success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-          }, 900);
+          }
+        });
+
+        form.addEventListener('input', function () {
+          if (errorBox) errorBox.hidden = true;
         });
       }
 
@@ -2857,6 +2912,7 @@
         resetButton.addEventListener('click', function () {
           success.hidden = true;
           form.hidden = false;
+          if (errorBox) errorBox.hidden = true;
           var firstField = document.getElementById('name');
           if (firstField) firstField.focus();
         });
