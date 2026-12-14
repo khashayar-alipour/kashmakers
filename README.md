@@ -28,7 +28,7 @@
 
 KashMakers Studio is the marketing website for a small, senior design-and-build studio with a simple promise: **a complete, premium website live in less than one week**. It takes a visitor from "who are these people?" to "let's book a kickoff" through clear positioning, proof, pricing and a frictionless inquiry form.
 
-The whole site is a **single hand-written `index.html`** — no framework, no bundler, no npm install. Open the file and it runs. The design pairs a near-black, chartreuse-accented dark theme (the default) with a warm cream light theme, a floating glass navigation bar, editorial serif accents and restrained motion.
+The site is **hand-written with no framework, no bundler and no npm install**, split across three clear files: `index.html` for markup, `css/styles.css` for styling and `js/main.js` for behaviour. Open `index.html` and it runs. The design pairs a near-black, chartreuse-accented dark theme (the default) with a warm cream light theme, a floating glass navigation bar, editorial serif accents and restrained motion.
 
 | Detail | Summary |
 |---|---|
@@ -64,7 +64,8 @@ The whole site is a **single hand-written `index.html`** — no framework, no bu
 - Contact form with validation, loading state, success panel and inline error recovery
 
 ### Engineering
-- **One file, zero dependencies to install** — HTML, CSS and JS all in `index.html`
+- **Zero dependencies to install** — markup in `index.html`, styles in `css/styles.css`, behaviour in `js/main.js`
+- **No inline styles or scripts in the markup** — all CSS lives in one stylesheet and all JS in two small scripts
 - Semantic landmarks, skip link, ordered headings and visible focus states
 - SEO meta, Open Graph tags, canonical URL and **JSON-LD `ProfessionalService` schema**
 - Lazy-loaded below-the-fold imagery with CSS fallbacks
@@ -125,14 +126,19 @@ The whole site is a **single hand-written `index.html`** — no framework, no bu
 
 ```text
 kashmakers/
-├── index.html        # The entire website: markup, styles and behaviour
-├── assets/           # README banner and screenshots
+├── index.html          # Page markup, metadata and content
+├── css/
+│   └── styles.css      # All styles: theme tokens, layout, components, responsive rules
+├── js/
+│   ├── theme-init.js   # Applies the saved theme before first paint (no flash)
+│   └── main.js         # Nav, theme toggle, reveals, modals, pricing and form logic
+├── assets/             # README banner and screenshots
 │   ├── banner.svg
 │   ├── hero-dark.jpg
 │   ├── hero-light.jpg
 │   └── hero-mobile.jpg
-├── README.md         # You are here
-└── LICENSE           # MIT
+├── README.md           # You are here
+└── LICENSE             # MIT
 ```
 
 ---
@@ -174,8 +180,8 @@ The theme is controlled by the `data-theme` attribute on `<html>`:
 ```
 
 - The toggle stores the choice under the `km-theme` key in `localStorage`.
-- A tiny inline script in `<head>` applies the saved theme **before paint**, preventing a flash of the wrong theme.
-- All colours are CSS custom properties. Change them in `:root` (dark) and `[data-theme="light"]`:
+- `js/theme-init.js` is loaded synchronously in `<head>` and applies the saved theme **before paint**, preventing a flash of the wrong theme.
+- All colours are CSS custom properties in `css/styles.css`. Change them in `:root` (dark) and `[data-theme="light"]`:
 
 | Token | Purpose |
 |---|---|
@@ -254,16 +260,16 @@ The site works on any static host. If asked for build settings, use:
 
 | What | Where |
 |---|---|
-| Colours & theme tokens | `:root` and `[data-theme="light"]` CSS blocks |
-| Fonts | Google Fonts `<link>` and `--font-sans` / `--font-serif` |
-| Hero copy & CTAs | Markup inside `#home` |
-| Services | `.services-grid` inside `#services` |
-| Process & guarantees | `#process` |
+| Colours & theme tokens | `:root` and `[data-theme="light"]` in `css/styles.css` |
+| Fonts | Google Fonts `<link>` in `index.html` and `--font-sans` / `--font-serif` |
+| Hero copy & CTAs | Markup inside `#home` in `index.html` |
+| Services | `.services-grid` inside `#services` in `index.html` |
+| Process & guarantees | `#process` in `index.html` |
 | Prices & package features | `.pricing-grid` inside `#pricing`, plus JSON-LD `priceRange` |
 | Testimonials | `.testimonial-grid` inside `#testimonials` |
 | Portfolio cards | Four `.project-card` articles inside `#work` |
-| Case-study modal content | `projectData` object in the closing `<script>` |
-| Form recipient | Hidden `access_key` in `#contact-form` |
+| Case-study modal content | `projectData` object in `js/main.js` |
+| Form recipient | Hidden `access_key` in `#contact-form` in `index.html` |
 | Email address | Contact section and footer |
 | Social links | `.socials` in the footer |
 | SEO metadata | `<head>` — title, description, Open Graph, canonical, JSON-LD |
