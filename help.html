@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A plain-English handbook for the KashMakers Studio website: what every file does, how each section works, and how to make simple changes.">
+  <title>KashMakers Studio — Website Handbook</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%23c9f56d'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Arial'%20font-size='38'%20font-weight='800'%20text-anchor='middle'%20fill='%230b0d08'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/help.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="doc-head">
+    <div class="wrap">
+      <div class="brand-line">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-name">KashMakers Studio</span>
+        <span class="pill">Project handbook</span>
+      </div>
+
+      <h1>Everything you need to know about this website</h1>
+      <p class="lead">A plain-English guide to what this project is, how it is built, what each part does, and how to make simple changes. No programming background required.</p>
+
+      <ul class="meta">
+        <li>Reading time: about 20 minutes</li>
+        <li>Last updated: December 2026</li>
+        <li>Written for: the site owner and curious visitors</li>
+      </ul>
+
+      <p class="actions">
+        <a class="btn" href="index.html">Open the website</a>
+        <a class="btn btn-quiet" href="#contents">Jump to contents</a>
+      </p>
+
+      <p class="how-to"><strong>How to use this page:</strong> if you are new to websites, read sections 1&ndash;3 first. Sections 4&ndash;6 explain what is on the page and how it works. Sections 7&ndash;8 show how to edit and publish. Sections 9&ndash;14 are reference material you can dip into when needed.</p>
+    </div>
+  </header>
+
+  <nav class="toc wrap" id="contents" aria-labelledby="contents-title">
+    <h2 id="contents-title">Contents</h2>
+    <ol>
+      <li><a href="#what-this-is">What this project is</a></li>
+      <li><a href="#website-basics">How a website works</a></li>
+      <li><a href="#files">Every file, explained</a></li>
+      <li><a href="#tour">A tour of the page</a></li>
+      <li><a href="#features">How the clever parts work</a></li>
+      <li><a href="#screenshots">Screenshots</a></li>
+      <li><a href="#editing">Simple changes you can make</a></li>
+      <li><a href="#publishing">Putting the site online</a></li>
+      <li><a href="#quality">Accessibility, speed and search</a></li>
+      <li><a href="#roadmap">What is done and what is next</a></li>
+      <li><a href="#troubleshooting">When something looks wrong</a></li>
+      <li><a href="#glossary">Mini dictionary</a></li>
+      <li><a href="#license">License</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <main id="main" class="wrap">
+
+    <!-- Section 1 -->
+    <section class="doc-section" id="what-this-is">
+      <h2><span class="num" aria-hidden="true">1</span> What this project is</h2>
+
+      <p>KashMakers Studio is a small, senior design-and-build studio. This project is its marketing website: the page a potential client lands on when they want to know who you are, what you do, what it costs, and how to start.</p>
+
+      <p>The whole site is a <strong>single-page website</strong> with one clear promise: <strong>a complete, premium website, live in less than one week</strong>. A visitor reads the offer, sees recent work, checks the packages, and sends an inquiry &mdash; all without leaving the page.</p>
+
+      <blockquote class="callout note">
+        <span class="label">The brand line</span>
+        <p>&ldquo;Websites that make you look expensive. And convert like it, too.&rdquo;</p>
+      </blockquote>
+
+      <h3>The project at a glance</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Detail</th><th scope="col">Summary</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Promise</strong></td><td>Strategy, design and development shipped in under 7 days</td></tr>
+            <tr><td><strong>Packages</strong></td><td>Launch <strong>$1,499</strong> &middot; Signature <strong>$2,999</strong> &middot; Scale <strong>$5,499</strong></td></tr>
+            <tr><td><strong>Built with</strong></td><td>HTML5, CSS3 and plain JavaScript &mdash; no framework, no build step</td></tr>
+            <tr><td><strong>Themes</strong></td><td>Dark (default) and light, remembered by the browser</td></tr>
+            <tr><td><strong>Contact</strong></td><td>Live email delivery through Web3Forms, plus spam protection</td></tr>
+            <tr><td><strong>Typefaces</strong></td><td>Manrope (main text) and Instrument Serif (italic accents)</td></tr>
+            <tr><td><strong>License</strong></td><td>MIT &mdash; free to learn from, fork and adapt</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>What the site is designed to do</h3>
+      <ul>
+        <li><strong>Explain the offer quickly.</strong> The hero headline and first screen answer &ldquo;what is this?&rdquo; in seconds.</li>
+        <li><strong>Build trust.</strong> Services, a seven-day process, four case studies, testimonials and a 4.9 / 5 rating with 38 reviews.</li>
+        <li><strong>Make the price easy to see.</strong> Three fixed-fee packages with a seven-day delivery guarantee.</li>
+        <li><strong>Remove friction.</strong> Pricing buttons pre-fill the contact form, and the form sends a real email.</li>
+      </ul>
+
+      <div class="callout">
+        <span class="label">Good to know</span>
+        <p>Everything the website needs is inside this folder. There is no database, no account system and no software to install. It works because a browser can read three kinds of text files: HTML, CSS and JavaScript.</p>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="doc-section" id="website-basics">
+      <h2><span class="num" aria-hidden="true">2</span> How a website works (in plain English)</h2>
+
+      <p>A website is not a program you install. It is a small folder of text files that sits on a computer connected to the internet. When someone visits the address, their browser downloads those files and draws the page on screen.</p>
+
+      <h3>The three ingredients</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Ingredient</th><th scope="col">File in this project</th><th scope="col">What it does</th><th scope="col">Think of it as</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>HTML</strong></td>
+              <td><code>index.html</code></td>
+              <td>The content and structure: headings, paragraphs, links, buttons, images.</td>
+              <td>The rooms, walls and furniture of a house.</td>
+            </tr>
+            <tr>
+              <td><strong>CSS</strong></td>
+              <td><code>css/styles.css</code></td>
+              <td>The appearance: colours, spacing, fonts, layout and animation.</td>
+              <td>Paint, lighting, flooring and decoration.</td>
+            </tr>
+            <tr>
+              <td><strong>JavaScript</strong></td>
+              <td><code>js/main.js</code> and <code>js/theme-init.js</code></td>
+              <td>The behaviour: what happens when you click, scroll or submit a form.</td>
+              <td>Electricity, switches and moving parts.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>HTML: the words and structure</h4>
+      <p>HTML is written with <strong>tags</strong>. A tag is a label in angle brackets that tells the browser what a piece of content is. Most tags come in pairs: an opening tag and a closing tag with a slash.</p>
+<pre><code>&lt;h2&gt;Our services&lt;/h2&gt;
+&lt;p&gt;One senior team handles strategy, design and build.&lt;/p&gt;
+&lt;a href="#contact"&gt;Start a project&lt;/a&gt;</code></pre>
+      <p>The first line is a second-level heading; the second is a paragraph; the third is a link. Tags can carry extra settings called <strong>attributes</strong>. In the link above, <code>href="#contact"</code> tells the browser where the link goes.</p>
+
+      <h4>CSS: the looks</h4>
+      <p>CSS is a list of rules. Each rule picks something on the page and describes how it should look. The design uses <strong>CSS variables</strong> &mdash; named colours kept at the top of the file, a bit like labelled paint pots.</p>
+<pre><code>:root { --accent: #c9f56d; }
+
+.btn { background: var(--accent); }</code></pre>
+      <p>The first line defines a colour called <code>--accent</code>. The second says: anything marked as a &ldquo;btn&rdquo; should use that colour as its background. Change the paint pot once and every matching element updates.</p>
+
+      <h4>JavaScript: the behaviour</h4>
+      <p>JavaScript is a list of instructions that run in the browser. It can listen for a click, notice that the page has scrolled, remember a theme choice, open a pop-up or send the contact form. You do not need to read every line to use this project &mdash; but sections 5 and 7 explain what each part does and where to find it.</p>
+
+      <h3>Where the internet comes in</h3>
+      <ul>
+        <li><strong>The browser</strong> (Chrome, Safari, Edge, Firefox) is the program that reads the files and draws the page.</li>
+        <li><strong>Hosting</strong> is the online shelf where the folder lives. GitHub Pages can host this site for free.</li>
+        <li><strong>A domain</strong> is the memorable address, such as <code>kashmakers.studio</code>. You can use a hosting address first and connect a domain later.</li>
+        <li><strong>External services</strong> provide a few extras: Google Fonts for type, Bootstrap Icons for symbols, Unsplash for demo photography, and Web3Forms for sending email.</li>
+      </ul>
+
+      <h3>The stack at a glance</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Layer</th><th scope="col">Choice</th><th scope="col">Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Markup</td><td><strong>HTML5</strong></td><td>Semantic and accessible, with no templating required.</td></tr>
+            <tr><td>Styling</td><td><strong>CSS3 + custom properties</strong></td><td>Theme colours, container queries, gradients and motion without a framework.</td></tr>
+            <tr><td>Behaviour</td><td><strong>Vanilla JavaScript</strong></td><td>Small, dependency-free interactions.</td></tr>
+            <tr><td>Fonts</td><td><strong>Manrope + Instrument Serif</strong></td><td>A modern sans paired with an editorial serif, served by Google Fonts.</td></tr>
+            <tr><td>Icons</td><td><strong>Bootstrap Icons 1.11.3</strong></td><td>A lightweight icon set loaded from the jsDelivr CDN.</td></tr>
+            <tr><td>Imagery</td><td><strong>Unsplash</strong></td><td>Editorial photography for the hero and portfolio mock-ups.</td></tr>
+            <tr><td>Forms</td><td><strong>Web3Forms</strong></td><td>Serverless form delivery straight to email.</td></tr>
+            <tr><td>Hosting</td><td><strong>Any static host</strong></td><td>GitHub Pages, Netlify, Vercel, Cloudflare Pages and similar services.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout note">
+        <span class="label">No build tools required</span>
+        <p>There is no package manager, no compiling and no database. If you can copy a folder and open a file, you can run this website. That is unusual for a modern site, and it is deliberate: fewer moving parts means fewer things to break.</p>
+      </div>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="doc-section" id="files">
+      <h2><span class="num" aria-hidden="true">3</span> Every file, explained</h2>
+
+      <p>Here is the whole project. Folder names end with a slash. The indentation shows what sits inside each folder.</p>
+
+<pre><code>kashmakers/
+├── index.html
+├── help.html
+├── css/
+│   ├── styles.css
+│   └── help.css
+├── js/
+│   ├── theme-init.js
+│   └── main.js
+├── assets/
+│   ├── banner.svg
+│   ├── hero-dark.jpg
+│   ├── hero-light.jpg
+│   └── hero-mobile.jpg
+└── LICENSE</code></pre>
+
+      <h3>What each file does</h3>
+
+      <div class="component">
+        <h3><code>index.html</code></h3>
+        <dl>
+          <dt>What it is</dt>
+          <dd>The main document &mdash; the only page visitors load. It contains all the visible words, the section structure, the links, the form and the hidden information search engines read.</dd>
+          <dt>What is inside</dt>
+          <dd>Two halves: <code>&lt;head&gt;</code>, which holds information <em>about</em> the page (title, description, stylesheet links, scripts), and <code>&lt;body&gt;</code>, which holds everything you actually see.</dd>
+          <dt>Edit it when</dt>
+          <dd>You want to change wording, prices, links, photos, the page title or the contact form fields.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3><code>css/styles.css</code></h3>
+        <dl>
+          <dt>What it is</dt>
+          <dd>One stylesheet for the whole website. It defines the colour palette for both themes, then the layout and appearance of every section, card, button and form field.</dd>
+          <dt>What is inside</dt>
+          <dd>Colour and font variables at the top, then component styles, then &ldquo;media queries&rdquo; that rearrange the layout on tablets and phones.</dd>
+          <dt>Edit it when</dt>
+          <dd>You want to change colours, spacing, fonts, rounded corners, shadows or how the site looks on mobile.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3><code>js/theme-init.js</code></h3>
+        <dl>
+          <dt>What it is</dt>
+          <dd>A very small script, loaded first, that checks whether the visitor previously chose the light theme and applies it immediately.</dd>
+          <dt>Why it exists</dt>
+          <dd>Without it, a light-theme visitor would see a split-second flash of the dark theme while the page loads. This prevents that flash.</dd>
+          <dt>Edit it when</dt>
+          <dd>Almost never. It is only 12 lines and works as intended.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3><code>js/main.js</code></h3>
+        <dl>
+          <dt>What it is</dt>
+          <dd>All of the site's interactive behaviour in one file, grouped into clearly commented sections.</dd>
+          <dt>What is inside</dt>
+          <dd>Theme switching, mobile menu, active navigation, scroll reveals, card glow, pricing pre-selection, case-study pop-ups and the contact form logic.</dd>
+          <dt>Edit it when</dt>
+          <dd>You want to change case-study content, alter how the form behaves, or adjust an interaction.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3><code>assets/</code></h3>
+        <dl>
+          <dt>What it is</dt>
+          <dd>A folder of images used by this handbook and by the project's preview material.</dd>
+          <dt>What is inside</dt>
+          <dd>The branded banner plus three screenshots. The website's own demo photos are loaded from Unsplash, not from this folder.</dd>
+          <dt>Edit it when</dt>
+          <dd>You want to add your own images. Keeping them here makes the project tidy and easy to move.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3><code>help.html</code> and <code>css/help.css</code></h3>
+        <dl>
+          <dt>What they are</dt>
+          <dd>This handbook and its simple stylesheet. They are separate from the website, so editing the guide can never break the site.</dd>
+          <dt>Edit them when</dt>
+          <dd>You change the project and want the documentation to stay accurate.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3><code>LICENSE</code></h3>
+        <dl>
+          <dt>What it is</dt>
+          <dd>The legal permission notice. This project uses the MIT license, which allows reuse and adaptation with attribution.</dd>
+          <dt>Edit it when</dt>
+          <dd>You change the copyright holder or the year. Do not remove it if you reuse the code.</dd>
+        </dl>
+      </div>
+
+      <h3>What happens when someone opens the site</h3>
+      <ol class="steps">
+        <li>The browser downloads <code>index.html</code> and reads it from top to bottom.</li>
+        <li>In the <code>&lt;head&gt;</code>, it finds <code>css/styles.css</code>, the fonts and the icon set, and downloads those too.</li>
+        <li><code>js/theme-init.js</code> runs immediately and applies the visitor's saved light or dark theme.</li>
+        <li>The visible content is drawn. <code>js/main.js</code> then starts listening for clicks, scrolling and form submissions.</li>
+        <li>Below-the-fold photos load lazily as the visitor scrolls, which keeps the first view fast.</li>
+      </ol>
+
+      <div class="callout warn">
+        <span class="label">Handle with care</span>
+        <p>Keep the file names and folder structure exactly as they are. <code>index.html</code> is the name browsers and hosts look for by default, and <code>css/styles.css</code> is linked by that exact path. Renaming either one will make the site look broken.</p>
+      </div>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="doc-section" id="tour">
+      <h2><span class="num" aria-hidden="true">4</span> A tour of the page</h2>
+
+      <p>The site is one long page divided into sections. The navigation bar jumps to each one. Here is the map, followed by a closer look at each part.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Section</th><th scope="col">Link</th><th scope="col">What is inside</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Hero</strong></td><td><code>#home</code></td><td>Availability badge, headline, buttons, social proof, animated browser preview</td></tr>
+            <tr><td>2</td><td><strong>Services</strong></td><td><code>#services</code></td><td>Strategy &amp; story, premium design, web development, launch &amp; growth</td></tr>
+            <tr><td>3</td><td><strong>Process</strong></td><td><code>#process</code></td><td>Four-step, seven-day timeline with guarantees</td></tr>
+            <tr><td>4</td><td><strong>Work</strong></td><td><code>#work</code></td><td>Aurelia, Nova, Atlas and Pulse &mdash; each opens a case study</td></tr>
+            <tr><td>5</td><td><strong>Testimonials</strong></td><td><code>#testimonials</code></td><td>4.9 / 5 rating summary and three client quotes</td></tr>
+            <tr><td>6</td><td><strong>Pricing</strong></td><td><code>#pricing</code></td><td>Launch, Signature and Scale packages with a seven-day guarantee</td></tr>
+            <tr><td>7</td><td><strong>FAQ</strong></td><td><code>#faq</code></td><td>Four quick answers about scope, input, ownership and larger builds</td></tr>
+            <tr><td>8</td><td><strong>Contact</strong></td><td><code>#contact</code></td><td>Studio details, availability and the working inquiry form</td></tr>
+            <tr><td>9</td><td><strong>Footer</strong></td><td>&mdash;</td><td>Final call to action, sitemap columns, social links and back-to-top</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>The parts, one by one</h3>
+
+      <div class="component">
+        <h3>Skip link and page landmarks</h3>
+        <dl>
+          <dt>What visitors see</dt>
+          <dd>Nothing at first. If someone presses <kbd>Tab</kbd> as soon as the page opens, a &ldquo;Skip to content&rdquo; button appears.</dd>
+          <dt>Why it is there</dt>
+          <dd>Keyboard and screen-reader users can jump straight past the navigation to the main content.</dd>
+          <dt>Where it lives</dt>
+          <dd>The very top of <code>index.html</code>, just inside <code>&lt;body&gt;</code>.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3>Floating navigation bar</h3>
+        <dl>
+          <dt>What visitors see</dt>
+          <dd>A rounded, slightly transparent bar that floats over the page: the KashMakers logo, links to Services, Process, Work and Pricing, a sun/moon theme button, and a bright &ldquo;Start a project&rdquo; button. On phones the links collapse into a menu button.</dd>
+          <dt>Why it is there</dt>
+          <dd>It keeps the most important sections and the main call to action within reach at all times. The current section gets a subtle highlight.</dd>
+          <dt>Where it lives</dt>
+          <dd>The <code>&lt;header class="site-header"&gt;</code> block near the top of <code>index.html</code>. Its styles are under &ldquo;Header / nav&rdquo; in <code>css/styles.css</code>; its behaviour is in <code>js/main.js</code>.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3>Hero (the first screen)</h3>
+        <dl>
+          <dt>What visitors see</dt>
+          <dd>&ldquo;Booking 2 projects this month&rdquo;, the headline &ldquo;Websites that make you look expensive.&rdquo;, a one-sentence explanation, two buttons, a small trust row (avatars, five stars, 40+ founders, 4.9 / 5), and a large browser mock-up with a floating &ldquo;7-day delivery&rdquo; card.</dd>
+          <dt>Why it is there</dt>
+          <dd>It states the promise, shows the quality of the work, and offers an immediate way to start or explore. The mock-up is built with HTML and CSS, not a flat image.</dd>
+          <dt>Where it lives</dt>
+          <dd><code>&lt;section id="home"&gt;</code> in <code>index.html</code>; hero styles are near the top of <code>css/styles.css</code>.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3>Services</h3>
+        <dl>
+          <dt>What visitors see</dt>
+          <dd>Four numbered cards &mdash; Strategy &amp; story, Premium design, Web development, Launch &amp; growth &mdash; each with a short description and three small tags. Below them, a strip of four promises: fixed scope and price, a senior team, the seven-day delivery promise, and 30 days of care.</dd>
+          <dt>Why it is there</dt>
+          <dd>It turns &ldquo;we build websites&rdquo; into a clear, believable list of what is actually included.</dd>
+          <dt>Where it lives</dt>
+          <dd><code>&lt;section id="services"&gt;</code>; the four cards are inside <code>.services-grid</code>.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3>Process</h3>
+        <dl>
+          <dt>What visitors see</dt>
+          <dd>A seven-day timeline: Day 01 kickoff and direction, Days 02&ndash;03 design, Days 04&ndash;06 build, Day 07 launch and handoff. Next to it, a large &ldquo;7 days, start to finish&rdquo; chip and three guarantees.</dd>
+          <dt>Why it is there</dt>
+          <dd>A fast promise sounds risky unless the steps are clear. This section makes the week feel planned and safe.</dd>
+          <dt>Where it lives</dt>
+          <dd><code>&lt;section id="process"&gt;</code>, in the <code>.process-steps</code> block.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3>Work / portfolio</h3>
+        <dl>
+          <dt>What visitors see</dt>
+          <dd>Four project cards: Aurelia (homeware), Nova (fintech), Atlas (architecture) and Pulse (fitness). Each card is a small, CSS-built website mock-up. Clicking a card opens a case study with an image, description, three results, a list of services and a call to action.</dd>
+          <dt>Why it is there</dt>
+          <dd>Proof. Visitors can judge quality at a glance and see the thinking behind each project without leaving the page.</dd>
+          <dt>Where it lives</dt>
+          <dd>The cards are in <code>&lt;section id="work"&gt;</code>. The text, images and numbers inside the pop-up live in the <code>projectData</code> object in <code>js/main.js</code>.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3>Testimonials</h3>
+        <dl>
+          <dt>What visitors see</dt>
+          <dd>A 4.9 / 5 summary from 38 client reviews and three quotes from named founders, each with initials and a company name.</dd>
+          <dt>Why it is there</dt>
+          <dd>Third-party confidence. The claims are no longer only the studio's own.</dd>
+          <dt>Where it lives</dt>
+          <dd><code>&lt;section id="testimonials"&gt;</code>; the three quotes are <code>&lt;figure class="quote-card"&gt;</code> blocks in <code>.testimonial-grid</code>.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3>Pricing and FAQ</h3>
+        <dl>
+          <dt>What visitors see</dt>
+          <dd>Three fixed-fee packages: Launch ($1,499, delivered in 5 days), Signature ($2,999, delivered in 7 days, marked &ldquo;Most booked&rdquo;) and Scale ($5,499, delivered in 7 days). Each lists what is included and has a button that jumps to the contact form with that package already selected. Below the prices, four common questions open and close in place.</dd>
+          <dt>Why it is there</dt>
+          <dd>Clear pricing removes the biggest reason people leave without asking. The FAQ handles the last objections without a phone call.</dd>
+          <dt>Where it lives</dt>
+          <dd>Pricing is <code>&lt;section id="pricing"&gt;</code>; the FAQ sits inside it as <code>&lt;div id="faq"&gt;</code> and uses the browser's native <code>&lt;details&gt;</code> element.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3>Contact</h3>
+        <dl>
+          <dt>What visitors see</dt>
+          <dd>On the left: an email link, a response-time note, availability and location. On the right: a short form asking for name, email, company (optional), what they need, budget and a message, plus a consent checkbox.</dd>
+          <dt>Why it is there</dt>
+          <dd>This is where interest becomes a real conversation. The form is the most important piece of machinery on the site.</dd>
+          <dt>Where it lives</dt>
+          <dd><code>&lt;section id="contact"&gt;</code>; the form is <code>#contact-form</code>. Its behaviour is the last major block in <code>js/main.js</code>.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3>Footer</h3>
+        <dl>
+          <dt>What visitors see</dt>
+          <dd>A final large call to action, the logo and a short description, four social icons, three link columns (Studio, Explore, Say hello), the email address, working hours, a copyright line and a &ldquo;Back to top&rdquo; link.</dd>
+          <dt>Why it is there</dt>
+          <dd>A last chance to convert, plus the practical details people look for at the bottom of a site. The year updates itself.</dd>
+          <dt>Where it lives</dt>
+          <dd><code>&lt;footer class="site-footer"&gt;</code>, after the main content in <code>index.html</code>.</dd>
+        </dl>
+      </div>
+
+      <div class="component">
+        <h3>Case-study pop-up (dialog)</h3>
+        <dl>
+          <dt>What visitors see</dt>
+          <dd>A centred panel over the darkened page, with a project image, category, title, description, three result numbers, scope tags and a &ldquo;Build something like this&rdquo; button. It closes with the X button, the <kbd>Esc</kbd> key or a click outside.</dd>
+          <dt>Why it is there</dt>
+          <dd>It shows depth without forcing visitors onto a second page. The browser's built-in <code>&lt;dialog&gt;</code> element handles focus and closing properly.</dd>
+          <dt>Where it lives</dt>
+          <dd>The empty shell is at the end of <code>index.html</code> (<code>#project-dialog</code>); its content is filled in from <code>projectData</code> in <code>js/main.js</code>.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Section 5 -->
+    <section class="doc-section" id="features">
+      <h2><span class="num" aria-hidden="true">5</span> How the clever parts work</h2>
+
+      <p>None of these features needs a framework or a plugin. Each one is a small, understandable piece of HTML, CSS or JavaScript. Here is what happens behind the scenes.</p>
+
+      <h3 id="theme">Dark and light theme</h3>
+      <p>The whole palette is controlled by one attribute on the <code>&lt;html&gt;</code> element: <code>data-theme="dark"</code> or <code>data-theme="light"</code>. CSS contains two sets of colour variables &mdash; one for each theme &mdash; and every component uses those variables instead of fixed colours.</p>
+      <ol class="steps">
+        <li>The visitor clicks the sun/moon button.</li>
+        <li>A script in <code>main.js</code> switches the attribute between dark and light and updates the button's label.</li>
+        <li>It saves the choice in the browser's small local notebook, under the name <code>km-theme</code>.</li>
+        <li>On the next visit, <code>theme-init.js</code> reads that note and applies the theme before the page is drawn.</li>
+      </ol>
+      <p>The colours are defined at the top of <code>css/styles.css</code>. These are the main paint pots:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Variable</th><th scope="col">What it colours</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--bg</code>, <code>--bg-soft</code>, <code>--bg-elev</code></td><td>Page and elevated surfaces</td></tr>
+            <tr><td><code>--text</code>, <code>--text-soft</code>, <code>--muted</code></td><td>Text hierarchy</td></tr>
+            <tr><td><code>--accent</code>, <code>--accent-strong</code>, <code>--accent-text</code></td><td>The chartreuse accent family</td></tr>
+            <tr><td><code>--accent-soft</code>, <code>--accent-glow</code></td><td>Tinted backgrounds and glows</td></tr>
+            <tr><td><code>--line</code>, <code>--line-strong</code></td><td>Borders and dividers</td></tr>
+            <tr><td><code>--container</code></td><td>Maximum content width (1180px)</td></tr>
+            <tr><td><code>--font-sans</code>, <code>--font-serif</code></td><td>The two typefaces</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout note">
+        <span class="label">If you change the accent colour</span>
+        <p>Update it in <strong>both</strong> theme blocks in <code>css/styles.css</code>, and also change the <code>&lt;meta name="theme-color"&gt;</code> value in the <code>&lt;head&gt;</code> of <code>index.html</code>. That meta value colours the browser bar on some phones.</p>
+      </div>
+
+      <h3>Floating navigation, active link and mobile menu</h3>
+      <p>The header is fixed in place with CSS, so it floats above the content. As the page scrolls, <code>main.js</code> checks which section is currently under a point roughly one-third down the screen. It then adds a highlight and an accessibility label (<code>aria-current="page"</code>) to the matching link.</p>
+      <p>On narrow screens, the four links hide and a menu button appears. The button carries <code>aria-expanded</code>, which tells screen readers whether the menu is open. Clicking a link or pressing <kbd>Esc</kbd> closes it.</p>
+
+      <h3>Gentle scroll animations</h3>
+      <p>Many elements carry a <code>data-reveal</code> label. They start slightly transparent and shifted down. When they enter the screen, a browser feature called <strong>IntersectionObserver</strong> notices and adds a class that fades them into place. Elements already on screen at load appear immediately.</p>
+      <p>Service cards also track the mouse and move a soft glow to follow the pointer. This only happens on devices with a real mouse or trackpad. If a visitor has asked their operating system to reduce motion, all of these effects are switched off.</p>
+
+      <h3>Case-study pop-ups</h3>
+      <p>Each &ldquo;open project&rdquo; button carries a small label such as <code>data-project="nova"</code>. When clicked, JavaScript looks up that key in the <code>projectData</code> object, fills the dialog with the matching text, image, metrics and tags, and opens it. Because it uses the native <code>&lt;dialog&gt;</code> element, the rest of the page becomes inert while it is open, and keyboard users stay inside the panel.</p>
+
+      <h3>Pricing buttons that fill the form</h3>
+      <p>Each pricing button carries a label such as <code>data-package="Signature"</code>. Before jumping to the contact section, a short script finds the form's package menu and selects the matching option. The visitor lands on a form that already knows what they are interested in.</p>
+
+      <h3>The FAQ accordion</h3>
+      <p>No JavaScript is involved. Each question is a native <code>&lt;details&gt;</code> element with a <code>&lt;summary&gt;</code> heading. The browser handles opening, closing and keyboard access, so it works even if scripts fail.</p>
+
+      <h3 id="contact-form">The contact form's journey</h3>
+      <p>The form is live: it sends real email through a service called <a href="https://web3forms.com/" target="_blank" rel="noopener noreferrer">Web3Forms</a>. Web3Forms receives the message and forwards it to the inbox connected to the form's access key.</p>
+      <ol class="steps">
+        <li>The visitor fills in name, email, company (optional), package, budget, a message and ticks the consent box.</li>
+        <li>When they press &ldquo;Send inquiry&rdquo;, the browser first checks that the required fields are filled and the email looks valid. If not, it points at the problem and nothing is sent.</li>
+        <li>JavaScript takes over: it hides any old error, disables the button and shows a small spinner.</li>
+        <li>The details are sent to <code>https://api.web3forms.com/submit</code>, along with a hidden access key, a subject line and a sender name.</li>
+        <li>On success, the form is replaced by a thank-you panel that uses the visitor's first name and email. A &ldquo;Send another inquiry&rdquo; button brings the form back.</li>
+        <li>On failure, a friendly message appears with a direct email address, the form stays filled in, and the button becomes usable again.</li>
+      </ol>
+
+      <h4>What is hidden inside the form</h4>
+      <ul>
+        <li><strong>Access key:</strong> a long code that tells Web3Forms which inbox to deliver to. It is visible in the page source, and that is normal &mdash; it identifies the form, it is not a password.</li>
+        <li><strong>Subject and sender name:</strong> so the email arrives looking tidy, for example &ldquo;New project inquiry &mdash; KashMakers Studio&rdquo;.</li>
+        <li><strong>Honeypot (<code>botcheck</code>):</strong> an invisible checkbox that real people never see or tick. Automated spam bots often fill it in, and Web3Forms quietly discards those messages.</li>
+      </ul>
+      <p>If JavaScript is unavailable, the form still works: its built-in <code>action</code> and <code>method</code> send the visitor straight to Web3Forms and show a basic confirmation page. The experience is plainer, but no inquiry is lost.</p>
+      <p>Messages are delivered to the inbox connected to the Web3Forms account. To use a different inbox, create a new form at Web3Forms and replace the hidden access key in <code>index.html</code>. Extra spam rules and notifications can be configured in the Web3Forms dashboard.</p>
+
+      <h3>Fonts, icons and photos</h3>
+      <p>The site loads three things from the internet: Manrope and Instrument Serif from Google Fonts, the Bootstrap Icons symbol set from a public code library (jsDelivr), and demo photography from Unsplash. Everything else is local. Without an internet connection, the text still displays in a fallback font and the layout still works, but icons and photos will be missing.</p>
+
+      <h3>Accessibility and privacy</h3>
+      <ul>
+        <li>A skip link, proper page landmarks and a logical heading order.</li>
+        <li>Descriptive <code>alt</code> text on meaningful images; decorative images are hidden from screen readers.</li>
+        <li>Visible focus outlines for keyboard users throughout.</li>
+        <li>Labels and helpful states on the menu button, the theme button, the dialog and form errors.</li>
+        <li>Support for <code>prefers-reduced-motion</code>, so animation can be turned off at the operating-system level.</li>
+        <li>No tracking scripts, no cookies and no third-party analytics.</li>
+      </ul>
+
+      <h3>The full feature list</h3>
+      <h4>Design and experience</h4>
+      <ul>
+        <li>Custom dark / light theme with a chartreuse accent and a warm cream light palette.</li>
+        <li>Floating glass navigation bar that highlights the section you are viewing.</li>
+        <li>Glass mobile menu with animated open and close states.</li>
+        <li>Editorial type pairing and oversized display headlines.</li>
+        <li>CSS-built browser mock-ups for the hero and all four portfolio projects.</li>
+        <li>Scroll-reveal animations, service-card pointer glow and a client marquee.</li>
+        <li>Fully responsive layout for desktop, tablet and small phones.</li>
+        <li>Respects <code>prefers-reduced-motion</code> for visitors who disable animation.</li>
+      </ul>
+
+      <h4>Conversion and content</h4>
+      <ul>
+        <li>Pricing tiers with buttons that preselect the matching package in the contact form.</li>
+        <li>Native case-study modal with project metrics and scope.</li>
+        <li>FAQ accordion using native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>.</li>
+        <li>Availability and response-time cues throughout the contact area.</li>
+        <li>Contact form with validation, loading state, success panel and inline error recovery.</li>
+      </ul>
+
+      <h4>Engineering</h4>
+      <ul>
+        <li>Zero dependencies to install: markup in <code>index.html</code>, styles in <code>css/styles.css</code>, behaviour in <code>js/main.js</code>.</li>
+        <li>No inline styles or scripts in the markup; CSS lives in one stylesheet and JavaScript in two small scripts.</li>
+        <li>Semantic landmarks, skip link, ordered headings and visible focus states.</li>
+        <li>SEO metadata, Open Graph tags, a canonical URL and structured data for search engines.</li>
+        <li>Lazy-loaded below-the-fold imagery with graceful fallbacks.</li>
+        <li>No tracking scripts, no cookies, no third-party analytics.</li>
+        <li>Verified with Lighthouse: Accessibility 100 and Best Practices 100.</li>
+      </ul>
+    </section>
+
+    <!-- Section 6 -->
+    <section class="doc-section" id="screenshots">
+      <h2><span class="num" aria-hidden="true">6</span> Screenshots</h2>
+
+      <p>The same page in its two themes, plus the phone layout. These images live in the <code>assets/</code> folder.</p>
+
+      <div class="screens">
+        <figure>
+          <img src="assets/hero-dark.jpg" alt="KashMakers Studio homepage in the default dark theme" loading="lazy">
+          <figcaption><strong>Dark theme</strong> &mdash; the default experience.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/hero-light.jpg" alt="KashMakers Studio homepage in the warm light theme" loading="lazy">
+          <figcaption><strong>Light theme</strong> &mdash; the warm cream version.</figcaption>
+        </figure>
+        <figure class="mobile">
+          <img src="assets/hero-mobile.jpg" alt="KashMakers Studio homepage on a mobile phone" loading="lazy">
+          <figcaption><strong>Mobile layout</strong> &mdash; the same content, reflowed for small screens.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 7 -->
+    <section class="doc-section" id="editing">
+      <h2><span class="num" aria-hidden="true">7</span> Simple changes you can make</h2>
+
+      <p>You do not need to understand all the code to change words, prices or colours. The trick is to change only what sits <em>between</em> tags, or only the value after an equals sign, and to leave the tags themselves alone.</p>
+
+      <div class="callout warn">
+        <span class="label">Before you edit</span>
+        <ul>
+          <li><strong>Make a copy</strong> of the whole folder first. If something breaks, you can go back.</li>
+          <li>Use a plain text editor such as Notepad, Notepad++ or Visual Studio Code. Do <strong>not</strong> use Microsoft Word, which adds invisible formatting.</li>
+          <li>Save the file, then refresh the browser. If you do not see a change, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> to force a fresh copy.</li>
+        </ul>
+      </div>
+
+      <h3>First, open the site on your own computer</h3>
+      <ol class="steps">
+        <li>Find <code>index.html</code> in the project folder.</li>
+        <li>Double-click it. It opens in your default browser and works immediately.</li>
+        <li>Keep the files together. Moving <code>index.html</code> away from the <code>css</code>, <code>js</code> and <code>assets</code> folders will break the links to them.</li>
+      </ol>
+      <p>If you prefer a proper local address, open a terminal in the project folder and run <code>python -m http.server 8000</code>, then visit <code>http://localhost:8000</code>. Either way, an internet connection is needed for the fonts, icons and demo photos.</p>
+
+      <h3>Find it fast</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">I want to change&hellip;</th><th scope="col">Search for&hellip;</th><th scope="col">File</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Headline or button text</td><td><code>Websites that</code>, <code>Start a project</code></td><td><code>index.html</code></td></tr>
+            <tr><td>A price</td><td><code>1,499</code>, <code>2,999</code>, <code>5,499</code></td><td><code>index.html</code></td></tr>
+            <tr><td>Package features</td><td><code>One custom-designed page</code></td><td><code>index.html</code></td></tr>
+            <tr><td>Hero copy and intro</td><td><code>And convert like it</code></td><td><code>index.html</code></td></tr>
+            <tr><td>Services</td><td><code>Strategy &amp; story</code></td><td><code>index.html</code></td></tr>
+            <tr><td>Process steps</td><td><code>Kickoff &amp; direction</code></td><td><code>index.html</code></td></tr>
+            <tr><td>Testimonials</td><td><code>Maya Chen</code></td><td><code>index.html</code></td></tr>
+            <tr><td>Case-study text or numbers</td><td><code>projectData</code></td><td><code>js/main.js</code></td></tr>
+            <tr><td>Email address</td><td><code>hello@kashmakers.studio</code></td><td><code>index.html</code></td></tr>
+            <tr><td>Social links</td><td><code>instagram.com</code>, <code>linkedin.com</code></td><td><code>index.html</code></td></tr>
+            <tr><td>Colours</td><td><code>--accent</code>, <code>--bg</code></td><td><code>css/styles.css</code></td></tr>
+            <tr><td>Page title and search description</td><td><code>&lt;title&gt;</code>, <code>description</code></td><td><code>index.html</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Change wording</h3>
+      <ol class="steps">
+        <li>Open <code>index.html</code> in your text editor.</li>
+        <li>Press <kbd>Ctrl</kbd> + <kbd>F</kbd> and search for a phrase you can see on the page.</li>
+        <li>Edit only the text between the <code>&gt;</code> and <code>&lt;</code> characters. For example, change <code>&lt;h3&gt;Premium design&lt;/h3&gt;</code> to <code>&lt;h3&gt;Design that sells&lt;/h3&gt;</code>.</li>
+        <li>Save, refresh the browser and check the result.</li>
+      </ol>
+
+      <h3>Change prices or package details</h3>
+      <ol class="steps">
+        <li>Search for <code>1,499</code>, <code>2,999</code> or <code>5,499</code> in <code>index.html</code>. The number sits in a <code>&lt;span class="price-amount"&gt;</code>.</li>
+        <li>To change the delivery time, search for <code>Delivered in 5 days</code> or <code>Delivered in 7 days</code> and edit the number.</li>
+        <li>To change what a package includes, edit the lines inside its <code>&lt;ul class="feature-list"&gt;</code>. Keep the <code>&lt;li&gt;</code> tags intact.</li>
+        <li>Near the top of <code>index.html</code>, also update the structured data line <code>"priceRange": "$1,499–$5,499"</code> so search engines see the same range.</li>
+      </ol>
+      <div class="callout note">
+        <span class="label">Two places, one price</span>
+        <p>Prices appear in the visible page and in the hidden structured data. If you change one, change both. The same applies to the rating: the page says 4.9 / 5 from 38 reviews, and the structured data repeats those numbers.</p>
+      </div>
+
+      <h3>Change colours</h3>
+      <ol class="steps">
+        <li>Open <code>css/styles.css</code>.</li>
+        <li>At the very top you will find <code>:root { ... }</code> &mdash; the dark theme paint pots.</li>
+        <li>Further down, find <code>[data-theme="light"] { ... }</code> &mdash; the light theme paint pots.</li>
+        <li>Change the hex values after <code>--accent</code>, <code>--bg</code>, <code>--text</code> and so on. Keep the semicolons.</li>
+        <li>Update the matching colours in the second block too, or the two themes will disagree.</li>
+        <li>Also update <code>&lt;meta name="theme-color"&gt;</code> in <code>index.html</code> to match the dark page background.</li>
+      </ol>
+      <p>Use a free colour picker to find hex codes. Always check that text is still easy to read against its background.</p>
+
+      <h3>Replace photos</h3>
+      <p>Demo photos come from Unsplash and are referenced by web address. The simplest approach is to put your own image in <code>assets/</code>, then point the page at it.</p>
+      <ol class="steps">
+        <li>Copy your image into the <code>assets/</code> folder, for example <code>assets/my-hero.jpg</code>.</li>
+        <li>Search <code>index.html</code> for <code>images.unsplash.com</code>. Replace the address inside <code>src="..."</code> with <code>assets/my-hero.jpg</code>.</li>
+        <li>For portfolio photos, edit the <code>image</code> values inside <code>projectData</code> in <code>js/main.js</code> the same way.</li>
+        <li>Update the <code>alt</code> text so it describes the new picture. This helps screen-reader users and search engines.</li>
+      </ol>
+      <p>Keep images reasonably small (roughly under 400 KB each) so the page stays fast.</p>
+
+      <h3>Change the email address or social links</h3>
+      <ul>
+        <li>Search <code>index.html</code> for <code>hello@kashmakers.studio</code>. It appears in the contact section, the footer and the form's error message. Replace all of them.</li>
+        <li>The footer social icons currently point to the main Instagram, LinkedIn, Dribbble and X websites. Replace those addresses with your own profile links.</li>
+        <li>If you change the public email, also update it in the hidden structured data near the top of <code>index.html</code>.</li>
+      </ul>
+
+      <h3>Send form submissions to a different inbox</h3>
+      <ol class="steps">
+        <li>Go to <a href="https://web3forms.com/" target="_blank" rel="noopener noreferrer">web3forms.com</a> and create a form with the inbox you want to use.</li>
+        <li>Copy the access key it gives you.</li>
+        <li>In <code>index.html</code>, search for <code>access_key</code>.</li>
+        <li>Replace the long value inside <code>value="..."</code> with your new key. Change nothing else on that line.</li>
+        <li>Send a test inquiry through the site and confirm it arrives. Check the spam folder the first time.</li>
+      </ol>
+
+      <h3>Add a portfolio project</h3>
+      <ol class="steps">
+        <li>In <code>index.html</code>, find <code>&lt;section id="work"&gt;</code> and copy one whole <code>&lt;article class="project-card"&gt;</code> block.</li>
+        <li>Paste it after the last card and change the visible text and mock-up details.</li>
+        <li>Give its button a new label, for example <code>data-project="harbor"</code>.</li>
+        <li>Open <code>js/main.js</code>, find <code>var projectData = { ... }</code>, and add a matching <code>harbor: { ... }</code> entry with the category, title, description, image, alt text, three metrics and scope tags.</li>
+        <li>The label in the card and the key in <code>projectData</code> must match exactly.</li>
+      </ol>
+
+      <h3>Change the page title and search description</h3>
+      <p>At the top of <code>index.html</code>, inside <code>&lt;head&gt;</code>, you will find the <code>&lt;title&gt;</code>, the meta description, the Open Graph tags (used when the link is shared on social media), the canonical address and the structured data. Update these when the business name, address or main promise changes, so search results and link previews stay accurate.</p>
+
+      <h3>Where everything lives</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">What</th><th scope="col">Where</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Colours and theme tokens</td><td><code>:root</code> and <code>[data-theme="light"]</code> in <code>css/styles.css</code></td></tr>
+            <tr><td>Fonts</td><td>Google Fonts link in <code>index.html</code>; <code>--font-sans</code> and <code>--font-serif</code></td></tr>
+            <tr><td>Hero copy and buttons</td><td>Markup inside <code>#home</code> in <code>index.html</code></td></tr>
+            <tr><td>Services</td><td><code>.services-grid</code> inside <code>#services</code></td></tr>
+            <tr><td>Process and guarantees</td><td><code>#process</code></td></tr>
+            <tr><td>Prices and package features</td><td><code>.pricing-grid</code> inside <code>#pricing</code>, plus the structured-data <code>priceRange</code></td></tr>
+            <tr><td>Testimonials</td><td><code>.testimonial-grid</code> inside <code>#testimonials</code></td></tr>
+            <tr><td>Portfolio cards</td><td>Four <code>.project-card</code> articles inside <code>#work</code></td></tr>
+            <tr><td>Case-study pop-up content</td><td><code>projectData</code> object in <code>js/main.js</code></td></tr>
+            <tr><td>Form recipient</td><td>Hidden <code>access_key</code> in <code>#contact-form</code></td></tr>
+            <tr><td>Email address</td><td>Contact section and footer</td></tr>
+            <tr><td>Social links</td><td><code>.socials</code> in the footer</td></tr>
+            <tr><td>SEO metadata</td><td><code>&lt;head&gt;</code>: title, description, Open Graph, canonical, structured data</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 8 -->
+    <section class="doc-section" id="publishing">
+      <h2><span class="num" aria-hidden="true">8</span> Putting the site online</h2>
+
+      <p>The site is already in a GitHub repository: <a href="https://github.com/khashayar-alipour/kashmakers" target="_blank" rel="noopener noreferrer">khashayar-alipour/kashmakers</a>. The simplest way to make it public is GitHub Pages, which is free and needs no build command.</p>
+
+      <h3>Publish with GitHub Pages</h3>
+      <ol class="steps">
+        <li>Open the repository on GitHub and go to <strong>Settings</strong>, then <strong>Pages</strong>.</li>
+        <li>Under <strong>Build and deployment</strong>, choose <strong>Deploy from a branch</strong>.</li>
+        <li>Select the <strong>main</strong> branch and the <strong>/ (root)</strong> folder.</li>
+        <li>Save. GitHub will publish the site after a short wait at:</li>
+      </ol>
+<pre><code>https://khashayar-alipour.github.io/kashmakers/</code></pre>
+      <p>There is no build command and no output folder to configure. Every push to <code>main</code> updates the live site automatically.</p>
+
+      <h3>Other hosting options</h3>
+      <p>Any static host will work, including Netlify, Vercel and Cloudflare Pages. If a host asks for build settings, use these:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Setting</th><th scope="col">Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Build command</td><td><em>none</em></td></tr>
+            <tr><td>Output / publish directory</td><td><code>/</code></td></tr>
+            <tr><td>Framework preset</td><td>Static / None</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Using a custom domain</h3>
+      <p>The site can live at <code>kashmakers.studio</code> or any other address. Before switching, update three hidden references in the <code>&lt;head&gt;</code> of <code>index.html</code>:</p>
+      <ul>
+        <li>the <code>canonical</code> link,</li>
+        <li>the Open Graph address, if present,</li>
+        <li>the <code>"url"</code> value inside the structured data.</li>
+      </ul>
+      <p>They currently point to <code>https://kashmakers.studio/</code>. Keeping them accurate avoids confusing search engines when the site moves.</p>
+
+      <div class="callout note">
+        <span class="label">Updating the live site</span>
+        <p>Edit the files, save, then commit and push to GitHub. GitHub Pages usually republishes within a minute. If your change does not appear, wait a moment and refresh with <kbd>Ctrl</kbd> + <kbd>F5</kbd> to bypass the browser cache.</p>
+      </div>
+    </section>
+
+    <!-- Section 9 -->
+    <section class="doc-section" id="quality">
+      <h2><span class="num" aria-hidden="true">9</span> Accessibility, speed and search</h2>
+
+      <h3>What Lighthouse said</h3>
+      <p>Lighthouse is a free checking tool built into Chrome. On the last local audit this project scored:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Category</th><th scope="col">Score</th><th scope="col">What it means</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Accessibility</td><td><strong>100</strong></td><td>Labels, contrast, headings and keyboard access all passed.</td></tr>
+            <tr><td>Best Practices</td><td><strong>100</strong></td><td>No unsafe code patterns, no outdated APIs, no console errors.</td></tr>
+            <tr><td>SEO</td><td><strong>83</strong></td><td>The only deduction was a missing <code>robots.txt</code> during a local file test.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The SEO point is a local-testing quirk rather than a content problem. The page already includes a meta description, a canonical address, Open Graph tags and structured data. Adding a small <code>robots.txt</code> file to the root of the published site would satisfy that last check.</p>
+
+      <h3>Why the site feels fast</h3>
+      <ul>
+        <li>No framework: the browser downloads a few small text files, not a large application.</li>
+        <li>Photos below the first screen load only as the visitor scrolls.</li>
+        <li>Images are requested at sensible sizes rather than full camera resolution.</li>
+        <li>Animations use CSS and only run when needed.</li>
+        <li>No analytics or tracking scripts compete for attention.</li>
+      </ul>
+
+      <h3>Search engines and link previews</h3>
+      <p>The <code>&lt;head&gt;</code> contains a page title, a description, Open Graph tags for social sharing, a canonical address and JSON-LD structured data describing the studio as a professional service. Search engines use these to understand the business and display richer results. They are invisible to visitors.</p>
+
+      <h3>Browser support</h3>
+      <p>The site is built for modern versions of Chrome, Edge, Firefox and Safari. It uses CSS variables, container queries, blurred glass surfaces, the native <code>&lt;dialog&gt;</code> element and IntersectionObserver. Older browsers still receive readable content and working links, but some of the richest visual effects may be toned down or missing.</p>
+    </section>
+
+    <!-- Section 10 -->
+    <section class="doc-section" id="roadmap">
+      <h2><span class="num" aria-hidden="true">10</span> What is done and what is next</h2>
+
+      <h3>Already working</h3>
+      <ul>
+        <li><span class="status done">Done</span> Responsive single-page design</li>
+        <li><span class="status done">Done</span> Dark and light themes that remember the visitor's choice</li>
+        <li><span class="status done">Done</span> Working contact form with real email delivery</li>
+        <li><span class="status done">Done</span> Case-study pop-ups and an accessible FAQ</li>
+      </ul>
+
+      <h3>Ideas for later</h3>
+      <ul>
+        <li><span class="status next">Next</span> Publish with GitHub Pages</li>
+        <li><span class="status next">Next</span> Replace the demo projects and testimonials with real client work</li>
+        <li><span class="status next">Next</span> Connect a custom domain</li>
+        <li><span class="status next">Next</span> Add a journal or insights section</li>
+        <li><span class="status next">Next</span> Connect the portfolio to a content management system</li>
+        <li><span class="status next">Next</span> Add privacy-friendly analytics and conversion tracking</li>
+      </ul>
+
+      <p>None of these are required for the site to work. They are improvements, not repairs.</p>
+    </section>
+
+    <!-- Section 11 -->
+    <section class="doc-section" id="troubleshooting">
+      <h2><span class="num" aria-hidden="true">11</span> When something looks wrong</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">What you see</th><th scope="col">Likely cause</th><th scope="col">What to do</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The page is plain text with no colours or spacing.</td>
+              <td>The browser cannot find <code>css/styles.css</code>.</td>
+              <td>Check that <code>index.html</code> still sits next to the <code>css</code> folder and that the file was not renamed.</td>
+            </tr>
+            <tr>
+              <td>Buttons and menus do nothing.</td>
+              <td>The browser cannot find <code>js/main.js</code>.</td>
+              <td>Check the <code>js</code> folder and the script reference near the bottom of <code>index.html</code>.</td>
+            </tr>
+            <tr>
+              <td>The wrong theme flashes for a split second.</td>
+              <td><code>js/theme-init.js</code> is missing or has moved.</td>
+              <td>Restore it and keep its script tag in the <code>&lt;head&gt;</code>, before the stylesheet.</td>
+            </tr>
+            <tr>
+              <td>Icons appear as empty boxes and photos are missing.</td>
+              <td>No internet connection, or a firewall is blocking the external services.</td>
+              <td>Connect to the internet and refresh. The text and layout still work without them.</td>
+            </tr>
+            <tr>
+              <td>A section looks broken after an edit.</td>
+              <td>A tag or quotation mark was accidentally deleted.</td>
+              <td>Undo the last change, or restore your backup copy. Compare the edited block with a working version.</td>
+            </tr>
+            <tr>
+              <td>My change is not visible.</td>
+              <td>The file was not saved, or the browser is showing an old cached copy.</td>
+              <td>Save the file, then refresh with <kbd>Ctrl</kbd> + <kbd>F5</kbd>.</td>
+            </tr>
+            <tr>
+              <td>The form says it could not send.</td>
+              <td>No connection, a privacy tool blocked the request, or the access key is wrong.</td>
+              <td>Use the email link in the error message. Check the key in <code>index.html</code> and try again.</td>
+            </tr>
+            <tr>
+              <td>The form sends, but no email arrives.</td>
+              <td>The message went to spam, or Web3Forms is delivering to a different inbox.</td>
+              <td>Check spam and the Web3Forms dashboard. Send a test with a simple message.</td>
+            </tr>
+            <tr>
+              <td>The theme choice is forgotten every visit.</td>
+              <td>Private browsing mode, or the browser is blocking local storage.</td>
+              <td>Test in a normal window. Nothing is wrong with the code.</td>
+            </tr>
+            <tr>
+              <td>Text spills off the screen on a phone.</td>
+              <td>An unusually long word or an edit removed a closing tag.</td>
+              <td>Undo the edit and check that every opening tag still has a closing tag.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="label">The universal first step</span>
+        <p>Keep a copy of the folder before editing. If anything goes wrong, replace the edited file with the copy. That solves almost every accidental change in under a minute.</p>
+      </div>
+    </section>
+
+    <!-- Section 12 -->
+    <section class="doc-section" id="glossary">
+      <h2><span class="num" aria-hidden="true">12</span> Mini dictionary</h2>
+
+      <p>Plain-language definitions for the technical words used in this guide.</p>
+
+      <dl class="glossary">
+        <div><dt>HTML</dt><dd>The language that describes the content and structure of a web page: headings, paragraphs, links, images and forms.</dd></div>
+        <div><dt>CSS</dt><dd>The language that controls how a page looks: colours, fonts, spacing, layout and animation.</dd></div>
+        <div><dt>JavaScript</dt><dd>The language that adds behaviour: responding to clicks, opening menus, sending forms and remembering choices.</dd></div>
+        <div><dt>Tag</dt><dd>A label in angle brackets, such as <code>&lt;p&gt;</code> for a paragraph. Most tags come in pairs, with a closing tag like <code>&lt;/p&gt;</code>.</dd></div>
+        <div><dt>Attribute</dt><dd>An extra setting inside a tag. In <code>&lt;a href="#contact"&gt;</code>, the attribute is <code>href</code> and its value is <code>#contact</code>.</dd></div>
+        <div><dt>Class</dt><dd>A reusable name given to elements so CSS can style them. It appears as <code>class="btn"</code>.</dd></div>
+        <div><dt>ID</dt><dd>A unique name for one element, used for links and scripts, for example <code>id="contact-form"</code>.</dd></div>
+        <div><dt>CSS variable</dt><dd>A named value, such as <code>--accent</code>, stored once and reused everywhere. Changing it updates every element that uses it.</dd></div>
+        <div><dt>Responsive</dt><dd>A design that rearranges itself to fit different screen sizes, from a large monitor to a small phone.</dd></div>
+        <div><dt>Browser</dt><dd>The program that reads the files and displays the page: Chrome, Safari, Edge or Firefox.</dd></div>
+        <div><dt>Hosting</dt><dd>The online service where the website's folder lives so other people can reach it.</dd></div>
+        <div><dt>Domain</dt><dd>The memorable address of a website, such as <code>kashmakers.studio</code>.</dd></div>
+        <div><dt>CDN</dt><dd>A content delivery network: a fast, worldwide service that serves shared files such as fonts and icons.</dd></div>
+        <div><dt>API</dt><dd>A way for two services to talk to each other. The contact form uses the Web3Forms API to send email.</dd></div>
+        <div><dt>JSON</dt><dd>A simple text format for structured information, often used to send data between a website and a service.</dd></div>
+        <div><dt>localStorage</dt><dd>A small storage area inside the browser where a site can remember a preference, such as the chosen theme.</dd></div>
+        <div><dt>Accessibility</dt><dd>Designing so that people with different abilities can use the site, including keyboard and screen-reader users.</dd></div>
+        <div><dt>ARIA</dt><dd>Extra labels that help screen readers understand custom controls, such as an open or closed menu.</dd></div>
+        <div><dt>Alt text</dt><dd>A short description of an image, read aloud by screen readers and shown if the image fails to load.</dd></div>
+        <div><dt>Meta tag</dt><dd>Hidden information about the page in the <code>&lt;head&gt;</code>, such as its title, description and social-sharing details.</dd></div>
+        <div><dt>Structured data</dt><dd>A machine-readable summary of the business, written in JSON-LD, that search engines can understand.</dd></div>
+        <div><dt>Repository</dt><dd>A project folder tracked by Git, usually stored on GitHub, that keeps a history of every change.</dd></div>
+        <div><dt>Commit</dt><dd>A saved snapshot of changes in a repository, with a short message describing what changed.</dd></div>
+        <div><dt>Push</dt><dd>Sending your saved commits from your computer to the online repository.</dd></div>
+        <div><dt>Static site</dt><dd>A site made of fixed files that are delivered as they are, with no database or server-side program needed.</dd></div>
+        <div><dt>Cache</dt><dd>A browser's stored copy of a page or file, used to load faster. It can briefly show an old version after an edit.</dd></div>
+        <div><dt>Lighthouse</dt><dd>A free Chrome tool that scores a page on accessibility, best practices, performance and search readiness.</dd></div>
+        <div><dt>Honeypot</dt><dd>A hidden form field that people never fill in. Spam bots often do, which lets the form service discard their messages.</dd></div>
+      </dl>
+    </section>
+
+    <!-- Section 13 -->
+    <section class="doc-section" id="license">
+      <h2><span class="num" aria-hidden="true">13</span> License</h2>
+
+      <p>This project is released under the <strong>MIT License</strong>, copyright &copy; 2026 Khashayar Alipour. In plain terms, you are free to use, copy, change and share the code, including commercially, as long as the copyright notice and permission notice are kept with it. The software is provided without warranty.</p>
+      <p>The full legal text is in the <a href="LICENSE">LICENSE</a> file.</p>
+    </section>
+
+    <!-- Section 14 -->
+    <section class="doc-section" id="contact">
+      <h2><span class="num" aria-hidden="true">14</span> Contact</h2>
+
+      <p><strong>KashMakers Studio</strong> &mdash; premium websites, shipped in a week.</p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:hello@kashmakers.studio">hello@kashmakers.studio</a></li>
+        <li><strong>GitHub:</strong> <a href="https://github.com/khashayar-alipour" target="_blank" rel="noopener noreferrer">@khashayar-alipour</a></li>
+        <li><strong>Repository:</strong> <a href="https://github.com/khashayar-alipour/kashmakers" target="_blank" rel="noopener noreferrer">khashayar-alipour/kashmakers</a></li>
+      </ul>
+      <p>The studio currently books <strong>two projects per month</strong>.</p>
+    </section>
+
+  </main>
+
+  <footer class="doc-foot">
+    <div class="wrap">
+      <p><strong>KashMakers Studio</strong> &mdash; website handbook.</p>
+      <p>Designed and built in-house. Live in 7 days. Obviously.</p>
+      <a class="to-top" href="#contents">Back to contents &uarr;</a>
+    </div>
+  </footer>
+</body>
+</html>
